@@ -1,12 +1,23 @@
-with open("d1p1.in") as f:
-    instructions = f.read()
+from builtins import str
+from dataclasses import dataclass
+from re import search
 
-current_floor = 0
-for i in instructions:
-    # if i == "(":
-    #     current_floor += 1
-    # elif i == ")":
-    #     current_floor -= 1
-    current_floor += 1 if i == "(" else -1
+@dataclass
+class Wire:
+    """A wire holds one signal and connects to one or more wires."""
+    name: str
+    signal: int
+    connects: list
 
-print("current floor is", current_floor)
+with open('d1p1.in') as f:
+    lines = f.read().split('\n')
+
+print(lines)
+
+wires = {}
+for line in lines:
+    #wires[search(r'([a-z])+$', line).group()] =
+    wires[line.split(" -> ")[1]] =  (line.split(" -> ")[0]).split()
+print(wires)
+
+print(wires['bo'][1])
